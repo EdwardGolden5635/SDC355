@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+    Author: Edward Golden
+    Date: 06/27/2026
+    Purpose: Portfolio homepage with dynamic content, dark mode, and interactive form.
+    -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edward Golden Portfolio Homepage</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background-color: white;
+            color: black;
+        }
+
+        /* Dark Mode */
+        .dark-mode {
+            background-color: #111;
+            color: white;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+        section {
+            padding: 20px;
+        }
+
+        /* Featured Content Styling */
+        .feature-box {
+            border: 2px solid #444;
+            padding: 15px;
+            margin: 15px 0;
+            background-color: #f0f0f0;
+        }
+
+        .dark-mode .feature-box {
+            background-color: #222;
+            border-color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Dark Mode Toggle -->
+<label style="padding: 15px; display: block;">
+    <input type="checkbox" id="darkModeToggle"> Dark Mode
+</label>
+
+<!-- Welcome message -->
+<h1 id="welcomeMsg"></h1>
+
+<!-- Navigation -->
+<nav>
+    <a href="#about">About</a>
+    <a href="#featured">Featured Content</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- About Section -->
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+        Hello! My name is Edward Golden. I am family man who loves to cook and partake in multiple other hobbies. 
+        I am a student learning web development, focusing on HTML, CSS, and JavaScript.
+    </p>
+
+    <h3>My Skills</h3>
+    <ul id="skillsList"></ul>
+</section>
+
+<!-- Featured Content Section -->
+<section id="featured">
+    <h2>Featured Content</h2>
+
+    <div id="universityResources" class="feature-box">
+        <h3>University Resources</h3>
+        <a href="https://www.ecpi.edu" target="_blank">ECPI University Homepage</a><br>
+        <a href="https://www.ecpi.edu/technology" target="_blank">ECPI Technology Programs</a>
+    </div>
+
+    <div id="personalProjects" class="feature-box">
+        <h3>Personal Projects</h3>
+        <a href="https://github.com/edwgol5635" target="_blank">
+            <img src="https://via.placeholder.com/150" alt="GitHub Project">
+        </a>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+    <h2>Projects</h2>
+
+    <!-- Replace # with real GitHub links later -->
+    <a href="#"><img src="https://via.placeholder.com/150" alt="Project 1"></a>
+    <a href="#"><img src="https://via.placeholder.com/150" alt="Project 2"></a>
+    <a href="#"><img src="https://via.placeholder.com/150" alt="Project 3"></a>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <h2>Contact</h2>
+
+    <form id="contactForm">
+        <label>Name:</label><br>
+        <input type="text" id="contactName" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" required><br><br>
+
+        <label>Subject:</label><br>
+        <input type="text"><br><br>
+
+        <label>Message:</label><br>
+        <textarea rows="5" cols="30"></textarea><br><br>
+
+        <button type="submit" id="submitBtn">Submit</button>
+    </form>
+</section>
+
+<!-- JavaScript -->
+<script>
+    // Prompt user for their name
+    var userName = prompt("Enter your name:");
+
+    // Display welcome message
+    if (userName) {
+        document.getElementById("welcomeMsg").innerText =
+            "Welcome to my portfolio, " + userName + "!";
+    } else {
+        document.getElementById("welcomeMsg").innerText =
+            "Welcome to my portfolio!";
+    }
+
+    // Skills Loop
+    const skills = ["HTML", "SQL", "JavaScript", "Python", "GitHub"];
+    const skillsList = document.getElementById("skillsList");
+
+    skills.forEach(skill => {
+        const li = document.createElement("li");
+        li.textContent = skill;
+        skillsList.appendChild(li);
+    });
+
+    // Featured Content Logic
+    
+    const projectCount = document.querySelectorAll("#projects img").length;
+
+    const uniDiv = document.getElementById("universityResources");
+    const personalDiv = document.getElementById("personalProjects");
+
+    if (projectCount < 3) {
+        uniDiv.style.display = "block";
+        personalDiv.style.display = "block";
+    } else {
+        uniDiv.style.display = "none";
+        personalDiv.style.display = "block";
+    }
+
+    // Dark Mode Toggle
+    
+    const darkToggle = document.getElementById("darkModeToggle");
+
+    darkToggle.addEventListener("change", function () {
+        document.body.classList.toggle("dark-mode");
+    });
+
+    // Form Submit Interactivity
+    
+    const submitBtn = document.getElementById("submitBtn");
+    const contactForm = document.getElementById("contactForm");
+
+    submitBtn.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        const nameInput = document.getElementById("contactName").value;
+
+        alert("Thank you, " + nameInput + ", your message has been sent!");
+    });
+</script>
+
+</body>
+</html>
